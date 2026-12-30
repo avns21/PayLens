@@ -1,0 +1,8 @@
+{
+  "RB01": "Late authorization after a merchant timeout. Compare timestamps for the same attempt. An authorization is a hold. Verify capture status separately before retrying.",
+  "RB02": "Multiple captures. Compare distinct gateway capture IDs, order amount and split shipment records. Multiple IDs warrant review but are insufficient to prove a duplicate charge.",
+  "RB03": "Capture failure after authorization. Match the authorization reference to the failed capture request. Check later attempts before claiming a final outcome.",
+  "RB04": "Webhook delivery failure after capture. A pending order can mean delayed synchronization. Check retry history and the order consumer before recommending a replay.",
+  "RB05": "Repeated webhook notification. The same webhook ID received twice can be a delivery retry. Check consumer deduplication and count distinct gateway captures separately.",
+  "RB06": "Missing evidence. A timeout alone leaves the provider outcome unknown. Reconcile against the gateway before drawing a conclusion."
+}
