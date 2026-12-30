@@ -12,3 +12,15 @@ Spend 15 minutes per stage. Predict the result before running the experiment.
 | 6. Next experiment | Retrieval Recall@2 vs diagnosis accuracy | Write five unseen questions and expected document IDs before testing keyword and hybrid modes. | Could retrieval succeed while the final diagnosis fails? |
 
 First checkpoint: explain why TX-105 supports a repeated delivery finding but cannot establish the customer's final balance. A second capture ID in TX-102 warrants review, but split captures remain possible.
+
+## Live setup · environment variables
+
+Run PayLens Live with Shift+Cmd+B on macOS. The VS Code task prompts for a masked key. Only the API needs it. Compare the local retrieval preview with the live investigation button. Why keep provider credentials out of the dashboard and repository?
+
+## Live debugging · tool selection
+
+Compare the HTTP 400 and 429 tests in test_agent.py. A rejected request needs diagnosis, while rate limiting calls for waiting. Why let the model choose a tool automatically but still require a cited finish action? Try the plain-answer test and follow the correction message through the graph.
+
+## TX-105 · model output vs execution
+
+The live default uses a JSON action in plain text. Pydantic checks the action name, then the corresponding tool validates its inputs. Compare E1 with E2 and E3. Why can a valid tool call still produce an unsupported conclusion? Try test_json_actions_validate_and_recover to see a forbidden action and an empty recommendation rejected.

@@ -41,3 +41,7 @@ The generator adds 50 seeded variants including normal and incomplete cases. It 
 * Data is in memory. No production connections, money movement, persistent vector database or live model accuracy claim. Tests use scripted calls for the model.
 
 [Learn alongside the implementation](STUDY.md)
+
+### Live development
+
+In VS Code, run the PayLens Live build task and enter a Groq key in the masked prompt. The task starts a local API on 8011 and a dashboard on 8511. The default LangGraph loop parses JSON actions from ordinary model text, then runs validated local tools. Native function calling is experimental. Inspect the trace for validation failures and compare citations against actual events before trusting any conclusion.

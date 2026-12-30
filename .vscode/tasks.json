@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "groqKey",
+      "type": "promptString",
+      "description": "PayLens | Paste your Groq API key for this session",
+      "password": true
+    }
+  ],
+  "tasks": [
+    {
+      "label": "PayLens Live",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["start_live.py"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "GROQ_API_KEY": "${input:groqKey}" }
+      },
+      "presentation": { "echo": false, "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}
